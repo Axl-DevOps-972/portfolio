@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Palette du portfolio : fond quasi noir, accent rouge néon */
+  --color-ink: #050506;
+  --color-surface: #0d0d10;
+  --color-line: #ffffff14;
+  --color-muted: #a1a1aa;
+  --color-accent: #ff2a2a;
+  --color-accent-strong: #e11414;
+  --color-accent-soft: #ff2a2a33;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: #f4f4f5;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* Grille de fond discrète, estompée vers les bords */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, #ffffff08 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff08 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+/* Lueur néon réutilisable */
+.neon-glow {
+  box-shadow:
+    0 0 12px var(--color-accent),
+    0 0 40px #ff2a2a80,
+    inset 0 0 12px #ff2a2a66;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
