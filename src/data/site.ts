@@ -1,5 +1,6 @@
 // Contenu éditable du portfolio : textes, liens et chiffres clés.
-// TODO : compléter LinkedIn et l'e-mail de contact.
+// TODO : compléter LinkedIn et l'e-mail de contact
+// (un lien laissé vide n'est pas affiché sur le site).
 
 export const site = {
   initials: "AD",
@@ -9,9 +10,17 @@ export const site = {
     "Développeur passionné par le code propre, les interfaces modernes et les expériences utilisateur.",
   socials: {
     github: "https://github.com/Axl-DevOps-972",
-    linkedin: "#",
-    email: "#",
+    linkedin: "", // ex. "https://www.linkedin.com/in/votre-profil"
+    email: "", // adresse seule, ex. "contact@exemple.com"
   },
+};
+
+// Titre du hero : « titleStart » + « highlight » (en rouge) + « titleEnd »
+export const hero = {
+  titleStart: "Je transforme des idées en",
+  highlight: "solutions digitales",
+  titleEnd: "performantes.",
+  pitch: "J'aide les entreprises et les startups à créer des produits performants et évolutifs.",
 };
 
 export const navLinks = [

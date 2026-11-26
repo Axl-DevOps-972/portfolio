@@ -14,7 +14,7 @@ export function Navbar() {
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
         <a
           href="#accueil"
-          className="text-2xl font-extrabold tracking-tight text-accent drop-shadow-[0_0_10px_#ff2a2a99]"
+          className="text-2xl font-extrabold tracking-tight text-accent drop-shadow-glow"
           aria-label="Retour à l'accueil"
         >
           {site.initials}
@@ -36,7 +36,7 @@ export function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-underline"
-                      className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-accent shadow-[0_0_8px_#ff2a2a]"
+                      className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-accent shadow-glow-dot"
                     />
                   )}
                 </a>
@@ -48,7 +48,7 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <a
             href="#contact"
-            className="group hidden items-center gap-3 rounded-lg border border-accent/50 bg-white/[0.03] py-1.5 pl-4 pr-1.5 text-xs font-semibold uppercase tracking-wider backdrop-blur transition hover:border-accent hover:shadow-[0_0_20px_#ff2a2a55] sm:flex"
+            className="group hidden items-center gap-3 rounded-lg border border-accent/50 bg-white/3 py-1.5 pl-4 pr-1.5 text-xs font-semibold uppercase tracking-wider backdrop-blur transition hover:border-accent hover:shadow-glow sm:flex"
           >
             Me contacter
             <span className="grid size-8 place-items-center rounded-md border border-white/10 bg-white/5 transition group-hover:bg-accent">
