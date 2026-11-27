@@ -46,31 +46,33 @@ export function StatCard({ value, suffix, label, icon, index = 0 }: StatCardProp
       initial={{ opacity: 0, x: 24 }}
       animate={inView ? { opacity: 1, x: 0 } : undefined}
       transition={{ duration: 0.6, delay: 0.2 + index * 0.12, ease: "easeOut" }}
-      className="group relative flex items-center gap-4 overflow-hidden rounded-xl border border-accent/30 bg-white/3 p-4 shadow-glow-sm backdrop-blur-md transition hover:border-accent/70 hover:shadow-glow"
+      // Mobile : version compacte sans carte (icône + chiffre, libellé dessous, centrés).
+      // Desktop (lg) : carte néon (icône encadrée à gauche, chiffre et libellé à droite).
+      className="group relative grid grid-cols-[auto_auto] items-center justify-center gap-x-1.5 gap-y-1 text-center lg:justify-start lg:gap-x-4 lg:gap-y-1.5 lg:overflow-hidden lg:rounded-xl lg:border lg:border-accent/30 lg:bg-white/3 lg:p-4 lg:text-left lg:shadow-glow-sm lg:backdrop-blur-md lg:transition lg:hover:border-accent/70 lg:hover:shadow-glow"
     >
-      {/* Liseré lumineux sur l'arête haute */}
-      <span className="pointer-events-none absolute inset-x-4 top-0 h-px bg-linear-to-r from-transparent via-accent/80 to-transparent" />
-      {/* Reflet rouge dans l'angle */}
-      <span className="pointer-events-none absolute -right-8 -top-8 size-24 rounded-full bg-accent/15 blur-2xl transition group-hover:bg-accent/30" />
+      {/* Liseré lumineux sur l'arête haute (desktop) */}
+      <span className="pointer-events-none absolute inset-x-4 top-0 hidden h-px bg-linear-to-r from-transparent via-accent/80 to-transparent lg:block" />
+      {/* Reflet rouge dans l'angle (desktop) */}
+      <span className="pointer-events-none absolute -right-8 -top-8 hidden size-24 rounded-full bg-accent/15 blur-2xl transition group-hover:bg-accent/30 lg:block" />
 
-      <span className="grid size-11 shrink-0 place-items-center rounded-lg border border-accent/40 bg-accent/10 text-accent shadow-glow-sm">
-        <Icon className="size-5" />
+      <span className="col-start-1 row-start-1 grid place-items-center text-accent lg:row-span-2 lg:size-11 lg:rounded-lg lg:border lg:border-accent/40 lg:bg-accent/10 lg:shadow-glow-sm">
+        <Icon className="size-4 sm:size-5" />
       </span>
-      <div>
-        <p className="text-2xl font-semibold leading-none tabular-nums">
-          {/* Le compteur animé est masqué aux lecteurs d'écran ; la valeur réelle
-              est toujours présente dans le HTML (lecteurs d'écran, moteurs de recherche). */}
-          <span aria-hidden="true">
-            {display}
-            {suffix}
-          </span>
-          <span className="sr-only">
-            {value}
-            {suffix}
-          </span>
-        </p>
-        <p className="mt-1.5 text-xs text-muted">{label}</p>
-      </div>
+      <p className="col-start-2 row-start-1 text-xl font-semibold leading-none text-accent tabular-nums sm:text-2xl lg:self-end lg:text-white">
+        {/* Le compteur animé est masqué aux lecteurs d'écran ; la valeur réelle
+            est toujours présente dans le HTML (lecteurs d'écran, moteurs de recherche). */}
+        <span aria-hidden="true">
+          {display}
+          {suffix}
+        </span>
+        <span className="sr-only">
+          {value}
+          {suffix}
+        </span>
+      </p>
+      <p className="col-span-2 row-start-2 text-[11px] leading-tight text-muted lg:col-span-1 lg:col-start-2 lg:self-start lg:text-xs">
+        {label}
+      </p>
     </motion.div>
   );
 }

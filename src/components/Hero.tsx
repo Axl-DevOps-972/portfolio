@@ -17,9 +17,21 @@ export function Hero() {
       <div className="absolute -right-40 top-1/4 -z-10 size-130 rounded-full bg-accent/10 blur-[140px]" />
       <div className="absolute -left-40 bottom-0 -z-10 size-105 rounded-full bg-accent/5 blur-[120px]" />
 
-      <div className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 px-5 py-12 sm:px-8 lg:grid-cols-[1.15fr_1fr_0.7fr] lg:gap-6">
+      {/* Mobile : portrait en fond à droite, derrière le texte (maquette « Portfolio minimal »).
+          Desktop (lg) : colonne centrale de la grille. */}
+      <div className="pointer-events-none absolute right-[-30%] top-16 w-[95%] opacity-70 sm:right-[-12%] sm:w-[65%] lg:hidden">
+        <div className="animate-fade-in [animation-delay:150ms]">
+          <HeroPortrait />
+        </div>
+      </div>
+      {/* Mobile : voile sombre à gauche pour garder le texte lisible sur le portrait */}
+      <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/70 to-transparent lg:hidden" />
+
+      <div className="mx-auto grid w-full max-w-7xl flex-1 content-between gap-12 px-5 py-10 sm:px-8 lg:grid-cols-[1.15fr_1fr_0.7fr] lg:content-center lg:items-center lg:gap-6 lg:py-12">
         {/* Colonne texte */}
         <div className="animate-fade-up relative z-10">
+          {/* Petit trait rouge au-dessus du rôle (mobile, comme la maquette « Portfolio minimal ») */}
+          <span className="mb-5 block h-0.5 w-10 rounded-full bg-accent shadow-glow-dot lg:hidden" />
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-400">
             {site.role}
           </p>
@@ -29,12 +41,16 @@ export function Hero() {
             <span className="whitespace-nowrap text-accent drop-shadow-glow">{hero.highlight}</span>{" "}
             {hero.titleEnd}
           </h1>
-          <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-pretty text-zinc-300">
+          {/* Description courte sur mobile, complète sur desktop */}
+          <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-pretty text-zinc-300 lg:hidden">
+            {site.descriptionShort}
+          </p>
+          <p className="mt-6 hidden max-w-lg text-[15px] leading-relaxed text-pretty text-zinc-300 lg:block">
             {site.description}
             {hero.pitch && ` ${hero.pitch}`}
           </p>
 
-          <div className="mt-9 flex flex-wrap gap-4">
+          <div className="mt-8 flex flex-wrap gap-3 sm:gap-4 lg:mt-9">
             <Button href="#projets" icon={<ArrowRight className="size-4" />}>
               Voir mes projets
             </Button>
@@ -43,16 +59,16 @@ export function Hero() {
             </Button>
           </div>
 
-          <SocialLinks className="mt-10" />
+          <SocialLinks className="mt-8 lg:mt-10" />
         </div>
 
-        {/* Portrait */}
-        <div className="animate-fade-in flex justify-center [animation-delay:150ms]">
+        {/* Portrait (desktop uniquement ; sur mobile il est en fond, voir plus haut) */}
+        <div className="animate-fade-in hidden justify-center [animation-delay:150ms] lg:flex">
           <HeroPortrait />
         </div>
 
-        {/* Chiffres clés */}
-        <div className="relative z-10 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-1 lg:gap-4">
+        {/* Chiffres clés : ligne de 4 compacte sur mobile, colonne de cartes sur desktop */}
+        <div className="relative z-10 grid grid-cols-4 gap-2 border-t border-line pt-6 sm:gap-4 lg:grid-cols-1 lg:border-0 lg:pt-0">
           {stats.map((stat, i) => (
             <StatCard key={stat.label} {...stat} index={i} />
           ))}

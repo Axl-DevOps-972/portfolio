@@ -8,6 +8,9 @@ export const site = {
   role: "Designer UI/UX, Développeur web, mobile & IA",
   description:
     "Je crois au travail numérique bien fait, propre et réfléchi. À la croisée du design d'interface (UI/UX) et de l'ingénierie logicielle (CDA), j'accompagne les projets de A à Z en prenant le temps de comprendre les usages, de dessiner avec justesse et de coder proprement — avec l'appui de l'IA pour ne rien laisser au hasard.",
+  // Version courte de la description, affichée sur mobile (3 lignes environ)
+  descriptionShort:
+    "Designer UI/UX et développeur, j'accompagne vos projets de A à Z : comprendre les usages, dessiner avec justesse et coder proprement.",
   // Résumé affiché par Google sous le titre du site : 160 caractères maximum
   metaDescription:
     "Designer UI/UX et développeur web, mobile & IA : des interfaces soignées et un code propre, de la conception à la mise en ligne.",
