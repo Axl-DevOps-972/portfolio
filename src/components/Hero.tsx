@@ -17,15 +17,16 @@ export function Hero() {
       <div className="absolute -right-40 top-1/4 -z-10 size-130 rounded-full bg-accent/10 blur-[140px]" />
       <div className="absolute -left-40 bottom-0 -z-10 size-105 rounded-full bg-accent/5 blur-[120px]" />
 
-      <div className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 px-5 py-12 sm:px-8 lg:grid-cols-[1fr_1.1fr_0.75fr] lg:gap-6">
+      <div className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 px-5 py-12 sm:px-8 lg:grid-cols-[1.15fr_1fr_0.7fr] lg:gap-6">
         {/* Colonne texte */}
         <div className="animate-fade-up relative z-10">
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-400">
             {site.role}
           </p>
-          <h1 className="mt-5 text-4xl font-medium leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.25rem]">
+          {/* text-balance équilibre les lignes ; le passage en rouge ne se coupe jamais */}
+          <h1 className="mt-5 text-4xl font-medium leading-[1.12] tracking-tight text-balance sm:text-5xl lg:text-[2.6rem] xl:text-[2.85rem]">
             {hero.titleStart}{" "}
-            <span className="text-accent drop-shadow-glow">{hero.highlight}</span>{" "}
+            <span className="whitespace-nowrap text-accent drop-shadow-glow">{hero.highlight}</span>{" "}
             {hero.titleEnd}
           </h1>
           <p className="mt-6 max-w-md text-[15px] leading-relaxed text-zinc-300">
