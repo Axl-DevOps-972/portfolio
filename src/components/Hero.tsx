@@ -29,8 +29,9 @@ export function Hero() {
             <span className="whitespace-nowrap text-accent drop-shadow-glow">{hero.highlight}</span>{" "}
             {hero.titleEnd}
           </h1>
-          <p className="mt-6 max-w-md text-[15px] leading-relaxed text-zinc-300">
-            {site.description} {hero.pitch}
+          <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-pretty text-zinc-300">
+            {site.description}
+            {hero.pitch && ` ${hero.pitch}`}
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">

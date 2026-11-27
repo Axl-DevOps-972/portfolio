@@ -3,11 +3,14 @@
 // (un lien laissé vide n'est pas affiché sur le site).
 
 export const site = {
-  initials: "AD",
+  initials: "KWD97",
   name: "Axel",
-  role: "Développeur web, mobile & IA",
+  role: "Designer UI/UX, Développeur web, mobile & IA",
   description:
-    "Développeur passionné par le code propre, les interfaces modernes et les expériences utilisateur.",
+    "Je crois au travail numérique bien fait, propre et réfléchi. À la croisée du design d'interface (UI/UX) et de l'ingénierie logicielle (CDA), j'accompagne les projets de A à Z en prenant le temps de comprendre les usages, de dessiner avec justesse et de coder proprement — avec l'appui de l'IA pour ne rien laisser au hasard.",
+  // Résumé affiché par Google sous le titre du site : 160 caractères maximum
+  metaDescription:
+    "Designer UI/UX et développeur web, mobile & IA : des interfaces soignées et un code propre, de la conception à la mise en ligne.",
   socials: {
     github: "https://github.com/Axl-DevOps-972",
     linkedin: "", // ex. "https://www.linkedin.com/in/votre-profil"
@@ -20,7 +23,8 @@ export const hero = {
   titleStart: "Je transforme des idées en",
   highlight: "solutions digitales",
   titleEnd: "performantes.",
-  pitch: "J'aide les entreprises et les startups à créer des produits performants et évolutifs.",
+  // Phrase facultative ajoutée après la description dans le hero (laisser vide pour ne rien ajouter)
+  pitch: "",
 };
 
 export const navLinks = [

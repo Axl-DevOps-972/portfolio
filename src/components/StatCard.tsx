@@ -46,8 +46,10 @@ export function StatCard({ value, suffix, label, icon, index = 0 }: StatCardProp
       initial={{ opacity: 0, x: 24 }}
       animate={inView ? { opacity: 1, x: 0 } : undefined}
       transition={{ duration: 0.6, delay: 0.2 + index * 0.12, ease: "easeOut" }}
-      className="group relative flex items-center gap-4 overflow-hidden rounded-xl border border-white/10 bg-white/3 p-4 backdrop-blur-md transition hover:border-accent/50 hover:shadow-glow"
+      className="group relative flex items-center gap-4 overflow-hidden rounded-xl border border-accent/30 bg-white/3 p-4 shadow-glow-sm backdrop-blur-md transition hover:border-accent/70 hover:shadow-glow"
     >
+      {/* Liseré lumineux sur l'arête haute */}
+      <span className="pointer-events-none absolute inset-x-4 top-0 h-px bg-linear-to-r from-transparent via-accent/80 to-transparent" />
       {/* Reflet rouge dans l'angle */}
       <span className="pointer-events-none absolute -right-8 -top-8 size-24 rounded-full bg-accent/15 blur-2xl transition group-hover:bg-accent/30" />
 

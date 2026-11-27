@@ -23,23 +23,30 @@ export function Silhouette({ className = "" }: { className?: string }) {
           <stop offset="45%" style={{ stopColor: "var(--color-accent)" }} stopOpacity="0.35" />
           <stop offset="70%" style={{ stopColor: "var(--color-accent)" }} stopOpacity="0" />
         </linearGradient>
+        {/* Masque de fondu : opaque en haut, transparent tout en bas.
+            Laisse voir le fond (lueurs, grille) au lieu de peindre un rectangle noir.
+            Le fondu commence sous le cercle néon (≈ 91 % de la hauteur) pour que
+            le buste reste opaque devant le cercle. */}
         <linearGradient id="sil-fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="75%" stopColor="#050506" stopOpacity="0" />
-          <stop offset="100%" stopColor="#050506" />
+          <stop offset="91%" stopColor="#fff" />
+          <stop offset="100%" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
+        <mask id="sil-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="500">
+          <rect width="400" height="500" fill="url(#sil-fade)" />
+        </mask>
         <filter id="sil-blur" x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="6" />
         </filter>
       </defs>
 
-      {/* Halo diffus derrière le contour */}
-      <path d={PROFILE} fill="none" stroke="url(#sil-rim)" strokeWidth="14" filter="url(#sil-blur)" opacity="0.7" />
-      {/* Corps */}
-      <path d={PROFILE} fill="url(#sil-body)" />
-      {/* Liseré lumineux net */}
-      <path d={PROFILE} fill="none" stroke="url(#sil-rim)" strokeWidth="2" />
-      {/* Fondu vers le bas */}
-      <rect x="0" y="0" width="400" height="500" fill="url(#sil-fade)" />
+      <g mask="url(#sil-mask)">
+        {/* Halo diffus derrière le contour */}
+        <path d={PROFILE} fill="none" stroke="url(#sil-rim)" strokeWidth="14" filter="url(#sil-blur)" opacity="0.7" />
+        {/* Corps */}
+        <path d={PROFILE} fill="url(#sil-body)" />
+        {/* Liseré lumineux net */}
+        <path d={PROFILE} fill="none" stroke="url(#sil-rim)" strokeWidth="2" />
+      </g>
     </svg>
   );
 }

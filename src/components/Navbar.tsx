@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Menu, Send, X } from "lucide-react";
 import { navLinks, site } from "@/data/site";
 
@@ -9,8 +9,17 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>(navLinks[0].href);
 
+  // Fond flouté dès que la page défile, pour que le contenu ne passe pas sous les liens
+  const { scrollY } = useScroll();
+  const [scrolled, setScrolled] = useState(false);
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 10));
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top,0px)]">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b pt-[env(safe-area-inset-top,0px)] transition-colors duration-300 ${
+        scrolled ? "border-line bg-ink/75 backdrop-blur-xl" : "border-transparent"
+      }`}
+    >
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
         <a
           href="#accueil"
