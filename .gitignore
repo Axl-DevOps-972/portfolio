@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# documents de travail personnels (planning…) : jamais envoyés sur GitHub
+/docs/
