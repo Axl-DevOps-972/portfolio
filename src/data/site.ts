@@ -1,6 +1,14 @@
 // Contenu éditable du portfolio : textes, liens et chiffres clés.
 // TODO : compléter LinkedIn et l'e-mail de contact
 // (un lien laissé vide n'est pas affiché sur le site).
+import type { BrandIconName } from "@/components/BrandIcon";
+
+// Icône d'un outil, au choix :
+// - { logo: "react" }   → logo officiel (liste dans components/BrandIcon.tsx)
+// - { monogram: "Ps" }  → abréviation dans le cercle (style des icônes Adobe)
+// - { generic: "code" } → icône générique ("code" ou "palette") quand le logo n'existe pas
+export type ToolIcon = { logo: BrandIconName } | { monogram: string } | { generic: "code" | "palette" };
+export type ToolGroup = { label: string; tools: { name: string; icon: ToolIcon }[] };
 
 export const site = {
   initials: "KWD97",
@@ -63,6 +71,78 @@ export const about = {
 } as const;
 
 export type AboutValueIcon = (typeof about.values)[number]["icon"];
+
+// Outils réellement utilisés, regroupés par catégorie (section « Compétences »)
+export const toolGroups: ToolGroup[] = [
+  {
+    label: "Suite Adobe",
+    tools: [
+      { name: "Photoshop", icon: { monogram: "Ps" } },
+      { name: "Illustrator", icon: { monogram: "Ai" } },
+      { name: "InDesign", icon: { monogram: "Id" } },
+      { name: "XD", icon: { monogram: "Xd" } },
+      { name: "Animate", icon: { monogram: "An" } },
+    ],
+  },
+  {
+    label: "Design",
+    tools: [
+      { name: "Figma", icon: { logo: "figma" } },
+      { name: "Canva", icon: { generic: "palette" } },
+    ],
+  },
+  {
+    label: "Frameworks",
+    tools: [
+      { name: "React", icon: { logo: "react" } },
+      { name: "Laravel", icon: { logo: "laravel" } },
+    ],
+  },
+  {
+    label: "Langages",
+    tools: [
+      { name: "HTML5", icon: { logo: "html5" } },
+      { name: "CSS3", icon: { logo: "css" } },
+      { name: "Kotlin", icon: { logo: "kotlin" } },
+    ],
+  },
+  {
+    label: "Outils & IA",
+    tools: [
+      { name: "GitHub", icon: { logo: "github" } },
+      { name: "VS Code", icon: { generic: "code" } },
+      { name: "Claude", icon: { logo: "claude" } },
+      { name: "Gemini", icon: { logo: "gemini" } },
+    ],
+  },
+];
+
+// Section « Compétences »
+// Les outils sont dans toolGroups ci-dessus.
+export const skills = {
+  subtitle: "Les outils que j'utilise au quotidien et ce que je peux réaliser pour vous.",
+  // Vos 3 domaines de compétences (bloc « Ce que je fais »).
+  // Les titres sont les vôtres ; les descriptions sont des PROPOSITIONS à valider.
+  services: [
+    {
+      icon: "design",
+      title: "Design d'Interface & UI/UX",
+      text: "Des interfaces claires et ergonomiques, pensées à partir des usages réels : maquettes, prototypes et design system.",
+    },
+    {
+      icon: "security",
+      title: "Développement Full‑Stack & Sécurité",
+      text: "Des applications web et mobiles complètes, de l'interface à la base de données, sécurisées dès la conception.",
+    },
+    {
+      icon: "devops",
+      title: "Qualité, DevOps & Gestion de Projet",
+      text: "Un code testé et versionné, des mises en ligne maîtrisées et un suivi de projet rigoureux, du cadrage à la livraison.",
+    },
+  ],
+} as const;
+
+export type SkillServiceIcon = (typeof skills.services)[number]["icon"];
 
 export const navLinks = [
   { label: "Accueil", href: "#accueil" },
