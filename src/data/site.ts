@@ -198,7 +198,6 @@ export const navLinks = [
   { label: "À propos", href: "#a-propos" },
   { label: "Compétences", href: "#competences" },
   { label: "Projets", href: "#projets" },
-  { label: "Process", href: "#process" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
