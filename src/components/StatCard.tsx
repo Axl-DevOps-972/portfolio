@@ -42,6 +42,7 @@ export function StatCard({ value, suffix, label, icon, index = 0 }: StatCardProp
 
   return (
     <motion.div
+      data-reveal
       ref={ref}
       initial={{ opacity: 0, x: 24 }}
       animate={inView ? { opacity: 1, x: 0 } : undefined}

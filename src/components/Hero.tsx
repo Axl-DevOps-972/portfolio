@@ -25,7 +25,8 @@ export function Hero() {
         </div>
       </div>
       {/* Mobile : voile sombre à gauche pour garder le texte lisible sur le portrait */}
-      <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/70 to-transparent lg:hidden" />
+      {/* pointer-events-none : purement décoratif, ne doit pas intercepter les clics (bouton « Scroll ») */}
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-ink via-ink/70 to-transparent lg:hidden" />
 
       <div className="mx-auto grid w-full max-w-7xl flex-1 content-between gap-12 px-5 py-10 sm:px-8 lg:grid-cols-[1.15fr_1fr_0.7fr] lg:content-center lg:items-center lg:gap-6 lg:py-12">
         {/* Colonne texte */}
