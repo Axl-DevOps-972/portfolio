@@ -112,6 +112,7 @@ html:not(.js-ready) [data-reveal] {
   to {
     opacity: 1;
     transform: none;
+    clip-path: none; /* ScanReveal */
   }
 }
 

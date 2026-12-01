@@ -144,6 +144,53 @@ export const skills = {
 
 export type SkillServiceIcon = (typeof skills.services)[number]["icon"];
 
+// Section « Projets & Réalisations »
+// Pour ajouter un projet : copier un bloc, remplir les champs, et placer l'image dans public/projets/.
+// - category    : "Web", "Mobile" ou "Design" (choisit l'icône du visuel de remplacement)
+// - image       : chemin depuis public/ (ex. "/projets/mon-projet.jpg"), format paysage 16:10 conseillé.
+//                 Sans image, un visuel néon est généré automatiquement.
+// - links       : demo = site en ligne, code = dépôt GitHub (laisser vide pour masquer)
+// - upcoming    : true = emplacement « Projet à venir » (à remplacer par un vrai projet)
+export type Project = {
+  title: string;
+  category: "Web" | "Mobile" | "Design";
+  description: string;
+  tags: string[];
+  image?: string;
+  links?: { demo?: string; code?: string };
+  upcoming?: boolean;
+};
+
+export const projects: { title: string; subtitle: string; items: Project[] } = {
+  title: "Projets & Réalisations",
+  subtitle: "Une sélection de mes travaux en design et en développement.",
+  items: [
+    {
+      title: "Portfolio KWD97",
+      category: "Web",
+      description:
+        "Conception UI/UX et développement de ce portfolio one-page : style néon, animations au défilement et version mobile dédiée.",
+      tags: ["Next.js", "React", "Tailwind CSS", "Motion"],
+      links: { code: "https://github.com/Axl-DevOps-972/portfolio" },
+    },
+    // TODO : remplacer ces deux emplacements par vos vrais projets
+    {
+      title: "Projet à venir",
+      category: "Web",
+      description: "Emplacement réservé à un prochain projet web ou mobile.",
+      tags: [],
+      upcoming: true,
+    },
+    {
+      title: "Projet à venir",
+      category: "Design",
+      description: "Emplacement réservé à une prochaine réalisation design (UI, identité visuelle, print…).",
+      tags: [],
+      upcoming: true,
+    },
+  ],
+};
+
 export const navLinks = [
   { label: "Accueil", href: "#accueil" },
   { label: "À propos", href: "#a-propos" },
