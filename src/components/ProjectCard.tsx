@@ -30,10 +30,17 @@ function ProjectVisual({ project }: { project: Project }) {
           </div>
         </>
       )}
-      {/* Catégorie */}
+      {/* Catégorie (ou « Bientôt » pour un emplacement réservé) */}
       <span className="absolute left-3 top-3 rounded-full border border-white/10 bg-ink/70 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-300 backdrop-blur">
         {project.upcoming ? "Bientôt" : project.category}
       </span>
+      {/* Projet en cours de développement : badge avec point lumineux qui pulse */}
+      {project.inProgress && (
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-ink/70 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent backdrop-blur">
+          <span className="size-1.5 animate-pulse rounded-full bg-accent shadow-glow-dot" />
+          En cours
+        </span>
+      )}
     </div>
   );
 }

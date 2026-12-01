@@ -39,7 +39,7 @@ export const hero = {
 };
 
 // Section « À propos »
-// Titre et 1er paragraphe : votre texte (retouché). Paragraphes 2 et 3 : encore PROVISOIRES.
+// Textes validés le 01/12/2026.
 export const about = {
   title: "Entre design et développement",
   paragraphs: [
@@ -121,8 +121,7 @@ export const toolGroups: ToolGroup[] = [
 // Les outils sont dans toolGroups ci-dessus.
 export const skills = {
   subtitle: "Les outils que j'utilise au quotidien et ce que je peux réaliser pour vous.",
-  // Vos 3 domaines de compétences (bloc « Ce que je fais »).
-  // Les titres sont les vôtres ; les descriptions sont des PROPOSITIONS à valider.
+  // Vos 3 domaines de compétences (bloc « Ce que je fais »). Textes validés le 01/12/2026.
   services: [
     {
       icon: "design",
@@ -150,6 +149,7 @@ export type SkillServiceIcon = (typeof skills.services)[number]["icon"];
 // - image       : chemin depuis public/ (ex. "/projets/mon-projet.jpg"), format paysage 16:10 conseillé.
 //                 Sans image, un visuel néon est généré automatiquement.
 // - links       : demo = site en ligne, code = dépôt GitHub (laisser vide pour masquer)
+// - inProgress  : true = projet en cours de développement (badge « En cours »)
 // - upcoming    : true = emplacement « Projet à venir » (à remplacer par un vrai projet)
 export type Project = {
   title: string;
@@ -158,6 +158,7 @@ export type Project = {
   tags: string[];
   image?: string;
   links?: { demo?: string; code?: string };
+  inProgress?: boolean;
   upcoming?: boolean;
 };
 
@@ -173,14 +174,15 @@ export const projects: { title: string; subtitle: string; items: Project[] } = {
       tags: ["Next.js", "React", "Tailwind CSS", "Motion"],
       links: { code: "https://github.com/Axl-DevOps-972/portfolio" },
     },
-    // TODO : remplacer ces deux emplacements par vos vrais projets
     {
-      title: "Projet à venir",
-      category: "Web",
-      description: "Emplacement réservé à un prochain projet web ou mobile.",
-      tags: [],
-      upcoming: true,
+      title: "Actance",
+      category: "Mobile",
+      description:
+        "Renforcement de la confiance en soi par l'action. L'utilisateur saisit une intention (« je veux », « j'aimerais ») : Gemini la transforme en plan d'actions concrètes, Claude y ajoute des citations motivantes, et un suivi quotidien l'accompagne jusqu'au « je fais ».",
+      tags: ["Kotlin", "Gemini", "Claude"],
+      inProgress: true,
     },
+    // TODO : remplacer cet emplacement par un vrai projet
     {
       title: "Projet à venir",
       category: "Design",
