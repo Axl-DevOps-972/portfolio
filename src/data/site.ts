@@ -170,7 +170,7 @@ export const projects: { title: string; subtitle: string; items: Project[] } = {
       title: "Portfolio KWD97",
       category: "Web",
       description:
-        "Conception UI/UX et développement de ce portfolio one-page : style néon, animations au défilement et version mobile dédiée.",
+        "Conception UI/UX et développement de ce portfolio one-page : style néon, animations au défilement et version mobile dédiée.",
       tags: ["Next.js", "React", "Tailwind CSS", "Motion"],
       links: { code: "https://github.com/Axl-DevOps-972/portfolio" },
     },
@@ -192,6 +192,22 @@ export const projects: { title: string; subtitle: string; items: Project[] } = {
     },
   ],
 };
+
+// Section « Contact » : formulaire en 3 étapes (projet → coordonnées → message)
+export const contact = {
+  title: "Contact",
+  subtitle: "Intéressé par une collaboration ? Parlons de votre projet.",
+  steps: ["Votre projet", "Vos coordonnées", "Votre message"],
+  // Choix proposés à l'étape 1 (value : identifiant technique, ne pas modifier une fois en ligne)
+  projectTypes: [
+    { value: "site-web", label: "Site web", icon: "web" },
+    { value: "app-mobile", label: "Application mobile", icon: "mobile" },
+    { value: "design", label: "Design UI/UX", icon: "design" },
+    { value: "autre", label: "Autre / question", icon: "other" },
+  ],
+} as const;
+
+export type ProjectTypeIcon = (typeof contact.projectTypes)[number]["icon"];
 
 export const navLinks = [
   { label: "Accueil", href: "#accueil" },
