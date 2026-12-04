@@ -1,5 +1,5 @@
 // Contenu éditable du portfolio : textes, liens et chiffres clés.
-// TODO : compléter LinkedIn et l'e-mail de contact
+// TODO : compléter LinkedIn
 // (un lien laissé vide n'est pas affiché sur le site).
 import type { BrandIconName } from "@/components/BrandIcon";
 
@@ -25,7 +25,7 @@ export const site = {
   socials: {
     github: "https://github.com/Axl-DevOps-972",
     linkedin: "", // ex. "https://www.linkedin.com/in/votre-profil"
-    email: "", // adresse seule, ex. "contact@exemple.com"
+    email: "a.touret@kwd97.com", // adresse publique (visible sur le site et sur GitHub)
   },
 };
 

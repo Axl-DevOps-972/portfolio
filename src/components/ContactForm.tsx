@@ -32,6 +32,13 @@ function validate(step: number, v: Values): Errors {
   return errors;
 }
 
+// Lien « mailto: » avec objet et message pré-remplis à partir des 3 étapes du formulaire
+function buildMailto(to: string, v: Values, typeLabel = "Contact") {
+  const subject = `[Portfolio] ${typeLabel} — ${v.name}`;
+  const body = [`Projet : ${typeLabel}`, `Nom : ${v.name}`, `E-mail : ${v.email}`, "", v.message].join("\n");
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 const inputClass =
   "h-12 w-full rounded-xl border border-white/10 bg-surface px-4 text-[15px] text-zinc-100 placeholder:text-zinc-500 transition focus:border-accent focus:shadow-glow-sm focus:outline-none aria-[invalid=true]:border-accent/70";
 
@@ -256,17 +263,24 @@ function StepForm({ onReset }: { onReset: () => void }) {
         </AnimatePresence>
       </div>
 
-      {/* Erreur d'envoi renvoyée par le serveur */}
-      {state.status === "error" && (
-        <div role="alert" className="rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm text-zinc-200">
-          {state.message}
-          {state.reason === "not-configured" && site.socials.email && (
-            <>
-              {" "}Écrivez-moi directement à{" "}
-              <a href={`mailto:${site.socials.email}`} className="font-medium text-accent underline">{site.socials.email}</a>.
-            </>
-          )}
+      {/* Solution d'attente tant que l'envoi direct (Resend) n'est pas configuré :
+          le message est pré-rédigé dans la messagerie du visiteur, il n'a plus qu'à l'envoyer. */}
+      {state.status === "error" && state.reason === "not-configured" && site.socials.email ? (
+        <div role="alert" className="flex flex-col gap-3 rounded-xl border border-accent/40 bg-accent/10 px-4 py-4 text-sm text-zinc-200">
+          <p>L&apos;envoi direct n&apos;est pas encore disponible. Votre message est prêt&nbsp;: ouvrez-le dans votre messagerie pour l&apos;envoyer.</p>
+          <a
+            href={buildMailto(site.socials.email, values, selectedType?.label)}
+            className="inline-flex h-11 w-fit items-center gap-2 rounded-lg border border-accent/60 bg-accent/15 px-4 font-semibold text-white transition hover:bg-accent/25"
+          >
+            <Send className="size-4" /> Ouvrir ma messagerie
+          </a>
         </div>
+      ) : (
+        state.status === "error" && (
+          <div role="alert" className="rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm text-zinc-200">
+            {state.message}
+          </div>
+        )
       )}
 
       {/* Navigation */}
