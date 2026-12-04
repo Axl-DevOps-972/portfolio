@@ -19,6 +19,9 @@ export type ToolGroup = { label: string; tools: { name: string; icon: ToolIcon }
 export const site = {
   initials: "KWD97",
   name: "Axel",
+  // Titre de la page : onglet du navigateur, résultats Google, favoris, aperçus de liens partagés.
+  // Moins de 60 caractères environ (Google coupe au-delà).
+  pageTitle: "Axel Touret · KWD97 — Designer UI/UX & Développeur",
   role: "Designer UI/UX, Développeur web, mobile & IA",
   description:
     "Je crois au travail numérique bien fait, propre et réfléchi. À la croisée du design d'interface (UI/UX) et de l'ingénierie logicielle (CDA), j'accompagne les projets de A à Z en prenant le temps de comprendre les usages, de dessiner avec justesse et de coder proprement — avec l'appui de l'IA pour ne rien laisser au hasard.",
