@@ -1,5 +1,4 @@
 // Contenu éditable du portfolio : textes, liens et chiffres clés.
-// TODO : compléter LinkedIn
 // (un lien laissé vide n'est pas affiché sur le site).
 import type { BrandIconName } from "@/components/BrandIcon";
 
@@ -31,7 +30,7 @@ export const site = {
     "Designer UI/UX et développeur web, mobile & IA : des interfaces soignées et un code propre, de la conception à la mise en ligne.",
   socials: {
     github: "https://github.com/Axl-DevOps-972",
-    linkedin: "", // ex. "https://www.linkedin.com/in/votre-profil"
+    linkedin: "https://www.linkedin.com/in/axel-touret",
     email: "a.touret@kwd97.com", // adresse publique (visible sur le site et sur GitHub)
   },
 };
