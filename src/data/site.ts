@@ -209,6 +209,31 @@ export const contact = {
 
 export type ProjectTypeIcon = (typeof contact.projectTypes)[number]["icon"];
 
+// Portraits de l'accueil : un portrait différent à chaque visite, à tour de rôle.
+// - Fichiers : PNG détourés (fond transparent) dans public/portraits/. JAMAIS les photos d'origine :
+//   tout fichier de public/ est téléchargeable par n'importe qui (et visible sur GitHub).
+// - width / height : dimensions réelles du fichier en pixels (évite les sauts de mise en page).
+// - Liste vide : la silhouette dessinée provisoire s'affiche.
+export type Portrait = { src: string; width: number; height: number; alt: string };
+
+export const portraits: Portrait[] = [
+  // { src: "/portraits/portrait-1.png", width: 1600, height: 1300, alt: "Axel, de profil, réfléchit devant son ordinateur portable" },
+  // { src: "/portraits/portrait-2.png", width: 1600, height: 1300, alt: "Axel, de profil, désigne quelque chose du doigt" },
+  // { src: "/portraits/portrait-3.png", width: 1600, height: 1300, alt: "Axel, de profil, la main sous le menton" },
+];
+
+// Traitement visuel appliqué aux portraits (en CSS : les fichiers restent des photos détourées normales)
+// - "silhouette"   : personnage noir, contour rouge néon
+// - "clair-obscur" : photo très assombrie et teintée de rouge, contour lumineux
+export const portraitStyle: "silhouette" | "clair-obscur" = "silhouette";
+
+// Pied de page. L'année est écrite en dur (à mettre à jour chaque année) : une date calculée
+// à l'affichage serait figée au moment où Next.js pré-génère la page.
+export const footer = {
+  copyright: "© 2026 KWD97 — Tous droits réservés",
+  credit: "Conçu et développé par Axel",
+};
+
 export const navLinks = [
   { label: "Accueil", href: "#accueil" },
   { label: "À propos", href: "#a-propos" },
