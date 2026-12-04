@@ -3,6 +3,13 @@
 // (un lien laissé vide n'est pas affiché sur le site).
 import type { BrandIconName } from "@/components/BrandIcon";
 
+// Année en cours : À METTRE À JOUR CHAQUE JANVIER.
+// Elle sert au copyright du pied de page et au calcul des années d'expérience.
+// (Écrite en dur : une date calculée à l'affichage serait figée au moment où Next.js pré-génère la page.)
+export const CURRENT_YEAR = 2026;
+// Début de votre pratique du design / développement
+const START_YEAR = 2017;
+
 // Icône d'un outil, au choix :
 // - { logo: "react" }   → logo officiel (liste dans components/BrandIcon.tsx)
 // - { monogram: "Ps" }  → abréviation dans le cercle (style des icônes Adobe)
@@ -46,6 +53,7 @@ export const about = {
     "J'ai choisi de ne pas choisir entre l'esthétique et la technique. Formé au design d'interface (UI/UX) et à la conception d'applications (CDA), j'aime d'abord comprendre comment les gens utiliseront un outil, pour ensuite le dessiner et le construire de A à Z.",
     "Mon exigence : un code propre, lisible et pensé pour durer. J'utilise l'IA comme un outil au service de la qualité, jamais comme un raccourci.",
     "Site web, application mobile ou outil intégrant l'IA : je vous accompagne de l'idée à la mise en ligne.",
+    "Des expériences en Martinique et à l'étranger.",
   ],
   // Petites étiquettes affichées sous le texte
   tags: ["Design UI/UX", "Développement (CDA)", "Intelligence artificielle"],
@@ -164,7 +172,8 @@ export type Project = {
 
 export const projects: { title: string; subtitle: string; items: Project[] } = {
   title: "Projets & Réalisations",
-  subtitle: "Une sélection de mes travaux en design et en développement.",
+  subtitle:
+    "Une sélection de mes travaux en design et en développement. Une grande partie de mes réalisations, menées pour des entreprises B2B, reste confidentielle.",
   items: [
     {
       title: "Portfolio KWD97",
@@ -230,7 +239,7 @@ export const portraitStyle: "silhouette" | "clair-obscur" = "silhouette";
 // Pied de page. L'année est écrite en dur (à mettre à jour chaque année) : une date calculée
 // à l'affichage serait figée au moment où Next.js pré-génère la page.
 export const footer = {
-  copyright: "© 2026 KWD97 — Tous droits réservés",
+  copyright: `© ${CURRENT_YEAR} KWD97 — Tous droits réservés`,
   credit: "Conçu et développé par Axel",
 };
 
@@ -242,9 +251,14 @@ export const navLinks = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
+// Chiffres clés de l'accueil (validés le 04/12/2026)
+// - Projets : design et développement confondus, y compris des projets confidentiels non présentés
+// - Expérience : calculée depuis START_YEAR (2017)
+// - Clients : chiffre réel. Entreprises B2B accompagnées en stage, en Martinique et à l'étranger ;
+//   la plupart ont demandé la confidentialité, d'où peu de visuels publiables.
 export const stats = [
   { value: 15, suffix: "+", label: "Projets réalisés", icon: "projects" },
-  { value: 3, suffix: "+", label: "Années d'expérience", icon: "experience" },
+  { value: CURRENT_YEAR - START_YEAR, suffix: "+", label: "Années d'expérience", icon: "experience" },
   { value: 10, suffix: "+", label: "Clients satisfaits", icon: "clients" },
   { value: 100, suffix: "%", label: "Passionné", icon: "passion" },
 ] as const;
