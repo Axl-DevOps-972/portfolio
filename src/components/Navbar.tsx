@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Menu, Send, X } from "lucide-react";
-import { navLinks, site } from "@/data/site";
+import { NeonLogo } from "@/components/NeonLogo";
+import { navLinks } from "@/data/site";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -42,13 +43,7 @@ export function Navbar() {
       }`}
     >
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a
-          href="#accueil"
-          className="text-2xl font-extrabold tracking-tight text-accent drop-shadow-glow"
-          aria-label="Retour à l'accueil"
-        >
-          {site.initials}
-        </a>
+        <NeonLogo className="relative" />
 
         <ul className="hidden items-center gap-9 lg:flex">
           {navLinks.map((link) => {

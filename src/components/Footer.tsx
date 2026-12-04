@@ -1,3 +1,4 @@
+import { NeonLogo } from "@/components/NeonLogo";
 import { Reveal } from "@/components/Reveal";
 import { SocialLinks } from "@/components/SocialLinks";
 import { footer, navLinks, site } from "@/data/site";
@@ -12,13 +13,8 @@ export function Footer() {
 
       <Reveal className="mx-auto flex max-w-7xl flex-col items-center gap-8 px-5 py-14 text-center sm:px-8">
         <div className="flex flex-col items-center gap-3">
-          <a
-            href="#accueil"
-            aria-label="Retour à l'accueil"
-            className="text-2xl font-extrabold tracking-tight text-accent drop-shadow-glow"
-          >
-            {site.initials}
-          </a>
+          {/* Même logo que la barre de navigation : noir, éclairé là où passe le pointeur */}
+          <NeonLogo />
           <p className="text-xs uppercase tracking-[0.18em] text-muted">{site.role}</p>
         </div>
 
