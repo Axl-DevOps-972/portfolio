@@ -1,6 +1,9 @@
+import { PortraitRotator } from "@/components/PortraitRotator";
 import { Silhouette } from "@/components/Silhouette";
+import { portraitStyle, portraits } from "@/data/site";
 
-// Portrait au centre du hero : cercle néon, anneau en rotation, halo et particules.
+// Portrait du hero : cercle néon, anneau en rotation, halo, particules,
+// puis vos portraits (un différent à chaque visite) ou, à défaut, la silhouette provisoire.
 export function HeroPortrait({ className = "" }: { className?: string }) {
   return (
     <div className={`relative aspect-square w-full max-w-140 ${className}`}>
@@ -32,10 +35,13 @@ export function HeroPortrait({ className = "" }: { className?: string }) {
         />
       ))}
 
-      {/* Silhouette : ancrée en bas du bloc, la tête dépasse du cercle par le haut
-          comme sur la maquette, sans déborder sur le contenu qui suit.
-          Proportions du SVG 4:5 → largeur 88 % × hauteur 110 % du carré. */}
-      <Silhouette className="absolute bottom-0 left-[6%] h-[110%] w-[88%]" />
+      {portraits.length > 0 ? (
+        <PortraitRotator portraits={portraits} variant={portraitStyle} />
+      ) : (
+        /* Silhouette provisoire : ancrée en bas du bloc, la tête dépasse du cercle par le haut.
+           Proportions du SVG 4:5 → largeur 88 % × hauteur 110 % du carré. */
+        <Silhouette className="absolute bottom-0 left-[6%] h-[110%] w-[88%]" />
+      )}
     </div>
   );
 }

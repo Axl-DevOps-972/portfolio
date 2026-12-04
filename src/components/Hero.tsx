@@ -17,13 +17,6 @@ export function Hero() {
       <div className="absolute -right-40 top-1/4 -z-10 size-130 rounded-full bg-accent/10 blur-[140px]" />
       <div className="absolute -left-40 bottom-0 -z-10 size-105 rounded-full bg-accent/5 blur-[120px]" />
 
-      {/* Mobile : portrait en fond à droite, derrière le texte (maquette « Portfolio minimal »).
-          Desktop (lg) : colonne centrale de la grille. */}
-      <div className="pointer-events-none absolute right-[-30%] top-16 w-[95%] opacity-70 sm:right-[-12%] sm:w-[65%] lg:hidden">
-        <div className="animate-fade-in [animation-delay:150ms]">
-          <HeroPortrait />
-        </div>
-      </div>
       {/* Mobile : voile sombre à gauche pour garder le texte lisible sur le portrait */}
       {/* pointer-events-none : purement décoratif, ne doit pas intercepter les clics (bouton « Scroll ») */}
       <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-ink via-ink/70 to-transparent lg:hidden" />
@@ -63,9 +56,14 @@ export function Hero() {
           <SocialLinks className="mt-8 lg:mt-10" />
         </div>
 
-        {/* Portrait (desktop uniquement ; sur mobile il est en fond, voir plus haut) */}
-        <div className="animate-fade-in hidden justify-center [animation-delay:150ms] lg:flex">
-          <HeroPortrait />
+        {/* Portrait : UN SEUL élément (une seule image téléchargée), placé selon l'écran.
+            - Mobile : en fond à droite, derrière le texte et sous le voile sombre (-z-5),
+              comme la maquette « Portfolio minimal ».
+            - Desktop (lg) : colonne centrale de la grille. */}
+        <div className="pointer-events-none absolute right-[-30%] top-16 -z-5 w-[95%] opacity-70 sm:right-[-12%] sm:w-[65%] lg:pointer-events-auto lg:static lg:z-auto lg:flex lg:w-auto lg:justify-center lg:opacity-100">
+          <div className="animate-fade-in flex w-full justify-center [animation-delay:150ms]">
+            <HeroPortrait />
+          </div>
         </div>
 
         {/* Chiffres clés : ligne de 4 compacte sur mobile, colonne de cartes sur desktop */}
