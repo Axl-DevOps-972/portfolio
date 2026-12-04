@@ -70,8 +70,16 @@ export function NeonLogo({ className = "" }: { className?: string }) {
           </mask>
         </defs>
 
-        {/* Repos : lettres noires, contour à peine visible */}
-        <text {...textProps} fill="#050506" stroke="rgba(255,42,42,0.16)" strokeWidth={0.8}>
+        {/* Repos : lettres noires, contour à peine visible.
+            Écrans tactiles (pointer-coarse : pas de souris pour éclairer le logo) :
+            contour rouge plus franc et légère lueur, pour que le logo reste bien lisible. */}
+        <text
+          {...textProps}
+          fill="#050506"
+          stroke="rgba(255,42,42,0.16)"
+          strokeWidth={0.8}
+          className="pointer-coarse:stroke-accent/85 pointer-coarse:[stroke-width:1] pointer-coarse:drop-shadow-glow"
+        >
           {site.initials}
         </text>
 
