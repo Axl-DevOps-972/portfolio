@@ -9,7 +9,7 @@ type ButtonProps = {
 
 const styles = {
   primary:
-    "border-accent/60 bg-linear-to-b from-accent to-accent-strong text-white shadow-glow hover:shadow-glow-lg",
+    "border-accent/60 bg-linear-to-b from-accent to-accent-strong text-white hover:shadow-glow",
   outline:
     "border-white/15 bg-white/3 text-white backdrop-blur hover:border-accent/60 hover:shadow-glow-sm",
 };

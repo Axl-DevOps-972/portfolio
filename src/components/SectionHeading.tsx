@@ -9,7 +9,7 @@ type SectionHeadingProps = {
   id?: string;
 };
 
-// Titre commun à toutes les sections : centré, en majuscules, souligné d'un trait rouge lumineux
+// Titre commun à toutes les sections : centré, en majuscules, souligné d'un trait rouge
 // (repris de la maquette « Portfolio minimal »).
 export function SectionHeading({ title, subtitle, id }: SectionHeadingProps) {
   return (
@@ -17,7 +17,7 @@ export function SectionHeading({ title, subtitle, id }: SectionHeadingProps) {
       <h2 id={id} className="text-xl font-semibold uppercase tracking-[0.18em] sm:text-2xl">
         {title}
       </h2>
-      <span className="mt-4 block h-0.5 w-12 rounded-full bg-accent shadow-glow-dot" />
+      <span className="mt-4 block h-0.5 w-12 rounded-full bg-accent" />
       {subtitle && <p className="mt-5 max-w-xl text-pretty text-sm text-muted sm:text-base">{subtitle}</p>}
     </Reveal>
   );

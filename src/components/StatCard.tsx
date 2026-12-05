@@ -49,14 +49,14 @@ export function StatCard({ value, suffix, label, icon, index = 0 }: StatCardProp
       transition={{ duration: 0.6, delay: 0.2 + index * 0.12, ease: "easeOut" }}
       // Mobile : version compacte sans carte (icône + chiffre, libellé dessous, centrés).
       // Desktop (lg) : carte néon (icône encadrée à gauche, chiffre et libellé à droite).
-      className="group relative grid grid-cols-[auto_auto] items-center justify-center gap-x-1.5 gap-y-1 text-center lg:justify-start lg:gap-x-4 lg:gap-y-1.5 lg:overflow-hidden lg:rounded-xl lg:border lg:border-accent/30 lg:bg-white/3 lg:p-4 lg:text-left lg:shadow-glow-sm lg:backdrop-blur-md lg:transition lg:hover:border-accent/70 lg:hover:shadow-glow"
+      className="group relative grid grid-cols-[auto_auto] items-center justify-center gap-x-1.5 gap-y-1 text-center lg:justify-start lg:gap-x-4 lg:gap-y-1.5 lg:overflow-hidden lg:rounded-xl lg:border lg:border-accent/30 lg:bg-white/3 lg:p-4 lg:text-left lg:backdrop-blur-md lg:transition lg:hover:border-accent/70 lg:hover:shadow-glow"
     >
       {/* Liseré lumineux sur l'arête haute (desktop) */}
       <span className="pointer-events-none absolute inset-x-4 top-0 hidden h-px bg-linear-to-r from-transparent via-accent/80 to-transparent lg:block" />
       {/* Reflet rouge dans l'angle (desktop) */}
       <span className="pointer-events-none absolute -right-8 -top-8 hidden size-24 rounded-full bg-accent/15 blur-2xl transition group-hover:bg-accent/30 lg:block" />
 
-      <span className="col-start-1 row-start-1 grid place-items-center text-accent lg:row-span-2 lg:size-11 lg:rounded-lg lg:border lg:border-accent/40 lg:bg-accent/10 lg:shadow-glow-sm">
+      <span className="col-start-1 row-start-1 grid place-items-center text-accent lg:row-span-2 lg:size-11 lg:rounded-lg lg:border lg:border-accent/40 lg:bg-accent/10">
         <Icon className="size-4 sm:size-5" />
       </span>
       <p className="col-start-2 row-start-1 text-xl font-semibold leading-none text-accent tabular-nums sm:text-2xl lg:self-end lg:text-white">

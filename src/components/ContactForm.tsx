@@ -299,7 +299,7 @@ function StepForm({ onReset }: { onReset: () => void }) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex h-12 items-center gap-2 rounded-lg border border-accent/60 bg-linear-to-b from-accent to-accent-strong px-6 text-sm font-semibold text-white shadow-glow transition hover:shadow-glow-lg disabled:opacity-60"
+          className="inline-flex h-12 items-center gap-2 rounded-lg border border-accent/60 bg-linear-to-b from-accent to-accent-strong px-6 text-sm font-semibold text-white transition hover:shadow-glow disabled:opacity-60"
         >
           {step < LAST_STEP ? (
             <>Continuer <ArrowRight className="size-4" /></>

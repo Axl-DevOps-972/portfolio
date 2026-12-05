@@ -52,7 +52,8 @@ export function NeonLogo({ className = "" }: { className?: string }) {
   return (
     <a
       href="#accueil"
-      aria-label="Retour à l'accueil"
+      // Le libellé commence par le texte visible (« KWD97 ») : indispensable pour la commande vocale
+      aria-label={`${site.initials} — retour à l'accueil`}
       className={`block ${className}`}
       onPointerMove={handleMove}
       onPointerLeave={() => setLit(false)}
@@ -78,7 +79,7 @@ export function NeonLogo({ className = "" }: { className?: string }) {
           fill="#050506"
           stroke="rgba(255,42,42,0.16)"
           strokeWidth={0.8}
-          className="pointer-coarse:stroke-accent/85 pointer-coarse:[stroke-width:1] pointer-coarse:drop-shadow-glow"
+          className="pointer-coarse:stroke-accent/85 pointer-coarse:stroke-1 pointer-coarse:drop-shadow-glow"
         >
           {site.initials}
         </text>

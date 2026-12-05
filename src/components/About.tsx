@@ -29,7 +29,7 @@ export function About() {
             <h3 className="text-2xl font-medium tracking-tight sm:text-3xl">
               {about.title}
             </h3>
-            <span className="mt-4 block h-0.5 w-10 rounded-full bg-accent shadow-glow-dot" />
+            <span className="mt-4 block h-0.5 w-10 rounded-full bg-accent" />
 
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-pretty text-zinc-300">
               {about.paragraphs.map((paragraph) => (
@@ -64,7 +64,7 @@ export function About() {
               return (
                 <li key={value.title}>
                   <Reveal from="right" delay={0.1 + i * 0.12} className="neon-card flex items-start gap-4 p-5">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-lg border border-accent/40 bg-accent/10 text-accent shadow-glow-sm">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-lg border border-accent/40 bg-accent/10 text-accent">
                       <Icon className="size-5" />
                     </span>
                     <div>

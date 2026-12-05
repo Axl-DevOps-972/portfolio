@@ -2,7 +2,8 @@ export function ScrollIndicator({ href = "#a-propos" }: { href?: string }) {
   return (
     <a
       href={href}
-      aria-label="Faire défiler vers la section suivante"
+      // Le libellé commence par le texte visible (« Scroll ») : indispensable pour la commande vocale
+      aria-label="Scroll — faire défiler vers la section suivante"
       className="group flex flex-col items-center gap-2 text-[10px] font-medium uppercase tracking-[0.3em] text-zinc-400 transition hover:text-white"
     >
       Scroll

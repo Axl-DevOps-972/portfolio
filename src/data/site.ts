@@ -228,9 +228,14 @@ export type ProjectTypeIcon = (typeof contact.projectTypes)[number]["icon"];
 export type Portrait = { src: string; width: number; height: number; alt: string };
 
 export const portraits: Portrait[] = [
-  // { src: "/portraits/portrait-1.png", width: 1600, height: 1300, alt: "Axel, de profil, réfléchit devant son ordinateur portable" },
-  // { src: "/portraits/portrait-2.png", width: 1600, height: 1300, alt: "Axel, de profil, désigne quelque chose du doigt" },
-  // { src: "/portraits/portrait-3.png", width: 1600, height: 1300, alt: "Axel, de profil, la main sous le menton" },
+  {
+    src: "/portraits/sil-ordinateur.png",
+    width: 1000,
+    height: 934,
+    alt: "Silhouette d'Axel, de profil, réfléchissant devant son ordinateur portable",
+  },
+  // Pour ajouter une silhouette (elles tourneront alors une par visite) : même cadre 1000 × 934,
+  // tête alignée sur celle-ci (haut du crâne à 60 px du haut).
 ];
 
 // Traitement visuel appliqué aux portraits (en CSS : les fichiers restent des photos détourées normales)

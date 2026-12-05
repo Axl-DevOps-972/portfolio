@@ -4,17 +4,19 @@ import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 import type { Portrait } from "@/data/site";
+import {
+  PORTRAIT_FILTERS,
+  PORTRAIT_FRAME_CLASS,
+  PORTRAIT_FRAME_STYLE,
+  PORTRAIT_IMAGE_CLASS,
+  PORTRAIT_SIZES,
+  type PortraitVariant,
+} from "@/components/portrait-styles";
+
+// Utilisé seulement quand il y a PLUSIEURS portraits (un différent à chaque visite).
+// Avec un seul portrait, HeroPortrait l'affiche directement côté serveur, préchargé (plus rapide).
 
 const STORAGE_KEY = "kwd97-portrait";
-
-// Traitements visuels, appliqués en CSS par-dessus la photo détourée.
-// Le contour rouge suit la forme exacte du personnage grâce à drop-shadow (qui respecte la transparence).
-const STYLES = {
-  silhouette:
-    "brightness(0.08) contrast(1.2) drop-shadow(-2px 0 0 var(--color-accent)) drop-shadow(0 0 14px color-mix(in srgb, var(--color-accent) 55%, transparent))",
-  "clair-obscur":
-    "grayscale(1) brightness(0.5) contrast(1.25) sepia(1) hue-rotate(-40deg) saturate(2.6) drop-shadow(-2px 0 0 var(--color-accent)) drop-shadow(0 0 16px color-mix(in srgb, var(--color-accent) 50%, transparent))",
-} as const;
 
 // Choix du portrait, une seule fois par chargement de page : le suivant de celui vu à la visite
 // précédente (mémorisé dans le navigateur), pour qu'un visiteur qui revient en découvre un nouveau.
@@ -36,13 +38,7 @@ function pickIndex(count: number) {
 }
 const noopSubscribe = () => () => {};
 
-export function PortraitRotator({
-  portraits,
-  variant,
-}: {
-  portraits: Portrait[];
-  variant: keyof typeof STYLES;
-}) {
+export function PortraitRotator({ portraits, variant }: { portraits: Portrait[]; variant: PortraitVariant }) {
   // Côté serveur (page pré-générée) : aucun portrait, le choix se fait dans le navigateur.
   const index = useSyncExternalStore(noopSubscribe, () => pickIndex(portraits.length), () => null);
   if (index === null) return null;
@@ -50,18 +46,10 @@ export function PortraitRotator({
   const portrait = portraits[index];
 
   return (
-    // Cadre fixe autour du cercle, légèrement agrandi : chaque portrait y est ajusté entier
-    // (object-contain), aligné en bas à droite. Le débordement vers le texte est limité à 8 %,
-    // quelle que soit la pose (bras tendu, ordinateur…).
     <motion.div
       key={portrait.src}
-      className="pointer-events-none absolute top-[-8%] bottom-0 left-[-8%] right-0"
-      // Fondu vers le bas : la photo est coupée à la taille, le bas du buste s'efface dans le fond.
-      // Il commence sous le cercle néon (≈ 91 % de la hauteur), sinon le cercle se verrait à travers le buste.
-      style={{
-        maskImage: "linear-gradient(to bottom, #000 91%, transparent)",
-        WebkitMaskImage: "linear-gradient(to bottom, #000 91%, transparent)",
-      }}
+      className={PORTRAIT_FRAME_CLASS}
+      style={PORTRAIT_FRAME_STYLE}
       initial={{ opacity: 0, x: 16 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.9, ease: "easeOut" }}
@@ -71,10 +59,10 @@ export function PortraitRotator({
         alt={portrait.alt}
         width={portrait.width}
         height={portrait.height}
-        sizes="(min-width: 1024px) 45vw, 95vw"
+        sizes={PORTRAIT_SIZES}
         loading="eager"
-        className="size-full select-none object-contain object-right-bottom"
-        style={{ filter: STYLES[variant] }}
+        className={PORTRAIT_IMAGE_CLASS}
+        style={{ filter: PORTRAIT_FILTERS[variant] }}
         draggable={false}
       />
     </motion.div>

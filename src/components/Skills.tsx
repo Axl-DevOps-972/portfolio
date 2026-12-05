@@ -30,7 +30,7 @@ function ToolIcon({ icon }: { icon: ToolIconData }) {
 function BlockTitle({ children }: { children: string }) {
   return (
     <Reveal className="mb-8 flex items-center gap-4">
-      <span className="h-0.5 w-8 rounded-full bg-accent shadow-glow-dot" />
+      <span className="h-0.5 w-8 rounded-full bg-accent" />
       <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-200">{children}</h3>
     </Reveal>
   );
@@ -65,7 +65,7 @@ export function Skills() {
                 <ul className="flex flex-wrap gap-x-2 gap-y-5 min-[390px]:gap-x-3 sm:gap-x-6">
                   {group.tools.map((tool) => (
                     <li key={tool.name} className="group flex w-14 flex-col items-center text-center sm:w-16">
-                      <span className="grid size-12 place-items-center rounded-full border border-accent/40 bg-accent/5 text-accent shadow-glow-sm transition duration-300 group-hover:border-accent group-hover:shadow-glow sm:size-14">
+                      <span className="grid size-12 place-items-center rounded-full border border-accent/40 bg-accent/5 text-accent transition duration-300 group-hover:border-accent group-hover:shadow-glow sm:size-14">
                         <ToolIcon icon={tool.icon} />
                       </span>
                       <span className="mt-2.5 text-[11px] leading-tight text-zinc-300 sm:text-xs">{tool.name}</span>
@@ -87,7 +87,7 @@ export function Skills() {
               return (
                 <li key={service.title}>
                   <Reveal delay={i * 0.1} className="neon-card h-full p-5 sm:p-6">
-                    <span className="grid size-11 place-items-center rounded-lg border border-accent/40 bg-accent/10 text-accent shadow-glow-sm">
+                    <span className="grid size-11 place-items-center rounded-lg border border-accent/40 bg-accent/10 text-accent">
                       <Icon className="size-5" />
                     </span>
                     <h4 className="mt-5 font-semibold text-balance">{service.title}</h4>
