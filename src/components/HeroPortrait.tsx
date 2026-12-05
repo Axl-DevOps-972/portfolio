@@ -11,7 +11,7 @@ import { Silhouette } from "@/components/Silhouette";
 import { portraitStyle, portraits } from "@/data/site";
 
 // Portrait du hero : cercle néon, anneau en rotation, halo, particules, puis :
-// - un seul portrait : affiché directement dans la page (côté serveur) et préchargé,
+// - un seul portrait : affiché directement dans la page (côté serveur), en priorité haute,
 //   car c'est l'élément principal de l'accueil → il s'affiche beaucoup plus vite ;
 // - plusieurs portraits : un différent à chaque visite, choisi dans le navigateur (PortraitRotator) ;
 // - aucun : la silhouette dessinée provisoire.
@@ -51,7 +51,10 @@ export function HeroPortrait({ className = "" }: { className?: string }) {
             width={single.width}
             height={single.height}
             sizes={PORTRAIT_SIZES}
-            preload
+            // Image principale de la page (LCP), déjà présente dans le HTML initial :
+            // priorité haute + chargement immédiat (recommandation de Next.js 16, préférée à `preload`)
+            loading="eager"
+            fetchPriority="high"
             className={PORTRAIT_IMAGE_CLASS}
             style={{ filter: PORTRAIT_FILTERS[portraitStyle] }}
             draggable={false}
